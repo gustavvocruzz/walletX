@@ -8,10 +8,11 @@ import dev.gustavvocruzz.walletX.mapper.UserMapper;
 import dev.gustavvocruzz.walletX.repositories.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -60,8 +61,8 @@ public class UserService {
         }
     }
 
-    public List<User> getAllUsers(){
-        return repository.findAll();
+    public Page<User> getAllUsers(Pageable pageable){
+        return repository.findAll(pageable);
     }
 
     public User getUserById(UUID id){

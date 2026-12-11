@@ -1,14 +1,15 @@
 package dev.gustavvocruzz.walletX.controller;
 
 import dev.gustavvocruzz.walletX.dtos.response.WalletResponse;
-import dev.gustavvocruzz.walletX.entity.Wallet;
 import dev.gustavvocruzz.walletX.mapper.WalletMapper;
-import dev.gustavvocruzz.walletX.repositories.WalletRepository;
 import dev.gustavvocruzz.walletX.service.WalletService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+
 import java.util.UUID;
 
 @RestController
@@ -21,11 +22,10 @@ public class WalletController {
 
 
     @GetMapping
-    public List<WalletResponse> getAllWallets(){
-        return walletService.getAllWallets()
-                .stream()
-                .map(walletMapper::toResponse)
-                .toList();
+    public Page<WalletResponse> getAllWallets(
+            @PageableDefault(size = 20) Pageable pageable){
+        return walletService.getAllWallets(pageable)
+                .map(walletMapper::toResponse);
     }
 
     @GetMapping("/{id}")
@@ -35,7 +35,7 @@ public class WalletController {
     }
 
     @GetMapping("/user/{userId}")
-    public WalletResponse getWalletByUserId(UUID userId){
+    public WalletResponse getWalletByUserId(@PathVariable UUID userId){
         var wallet = walletService.getWalletByUserId(userId);
         return walletMapper.toResponse(wallet);
     }

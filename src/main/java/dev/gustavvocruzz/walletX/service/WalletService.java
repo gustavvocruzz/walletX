@@ -7,10 +7,11 @@ import dev.gustavvocruzz.walletX.entity.WalletStatus;
 import dev.gustavvocruzz.walletX.exceptions.WalletNotFoundException;
 import dev.gustavvocruzz.walletX.repositories.WalletRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -34,8 +35,8 @@ public class WalletService {
         return repository.save(wallet);
     }
 
-    public List<Wallet> getAllWallets(){
-        return repository.findAll();
+    public Page<Wallet> getAllWallets(Pageable pageable){
+        return repository.findAll(pageable);
     }
 
     public Wallet getWalletById(UUID id){

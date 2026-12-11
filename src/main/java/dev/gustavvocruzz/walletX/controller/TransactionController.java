@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
@@ -21,7 +22,8 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @GetMapping
-    public Page<TransactionResponse> getAllTransactions(Pageable pageable){
+    public Page<TransactionResponse> getAllTransactions(
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable){
         return transactionService.getAllTransactions(pageable)
                 .map(mapper::toResponse);
     }
@@ -33,13 +35,17 @@ public class TransactionController {
     }
 
     @GetMapping("/wallet/{walletId}")
-    public Page<TransactionResponse> getTransactionsByWalletId(Pageable pageable, @PathVariable UUID walletId){
+    public Page<TransactionResponse> getTransactionsByWalletId(
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable,
+            @PathVariable UUID walletId){
         return transactionService.getTransactionsByWalletId(walletId, pageable)
                 .map(mapper::toResponse);
     }
 
     @GetMapping("/user/{userId}")
-    public Page<TransactionResponse> getTransactionsByUserId(Pageable pageable, @PathVariable UUID userId) {
+    public Page<TransactionResponse> getTransactionsByUserId(
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable,
+            @PathVariable UUID userId) {
         return transactionService.getTransactionsByUserId(userId, pageable)
                 .map(mapper::toResponse);
     }

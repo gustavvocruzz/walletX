@@ -15,10 +15,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+
 import java.util.UUID;
 
 @RestController
@@ -52,11 +55,10 @@ public class UserController {
             @ApiResponse(responseCode = "200", description = "List of users retrieved successfully",
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = UserResponse.class)))
     })
-    public List<UserResponse> getAllUsers(){
-        return userService.getAllUsers()
-                .stream()
-                .map(mapper::toResponse)
-                .toList();
+    public Page<UserResponse> getAllUsers(
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable){
+        return userService.getAllUsers(pageable)
+                .map(mapper::toResponse);
     }
 
     @GetMapping("/{id}")
