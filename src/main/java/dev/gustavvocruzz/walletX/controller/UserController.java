@@ -1,5 +1,6 @@
 package dev.gustavvocruzz.walletX.controller;
 
+import dev.gustavvocruzz.walletX.dtos.request.UserFilterRequest;
 import dev.gustavvocruzz.walletX.dtos.request.UserRequest;
 import dev.gustavvocruzz.walletX.dtos.request.UserUpdateRequest;
 import dev.gustavvocruzz.walletX.dtos.response.UserResponse;
@@ -56,8 +57,9 @@ public class UserController {
                     content = @Content(mediaType = "application/json", schema = @Schema(implementation = UserResponse.class)))
     })
     public Page<UserResponse> getAllUsers(
+            @ModelAttribute UserFilterRequest filter,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable){
-        return userService.getAllUsers(pageable)
+        return userService.getAllUsers(filter, pageable)
                 .map(mapper::toResponse);
     }
 

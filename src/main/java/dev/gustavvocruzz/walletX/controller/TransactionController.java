@@ -1,5 +1,6 @@
 package dev.gustavvocruzz.walletX.controller;
 
+import dev.gustavvocruzz.walletX.dtos.request.TransactionFilterRequest;
 import dev.gustavvocruzz.walletX.dtos.request.TransactionRequest;
 import dev.gustavvocruzz.walletX.dtos.response.TransactionResponse;
 import dev.gustavvocruzz.walletX.mapper.TransactionMapper;
@@ -23,8 +24,9 @@ public class TransactionController {
 
     @GetMapping
     public Page<TransactionResponse> getAllTransactions(
+            @ModelAttribute TransactionFilterRequest filter,
             @PageableDefault(size = 20, sort = "createdAt") Pageable pageable){
-        return transactionService.getAllTransactions(pageable)
+        return transactionService.getAllTransactions(filter, pageable)
                 .map(mapper::toResponse);
     }
 

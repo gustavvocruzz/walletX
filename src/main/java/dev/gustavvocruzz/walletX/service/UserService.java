@@ -1,11 +1,13 @@
 package dev.gustavvocruzz.walletX.service;
 
+import dev.gustavvocruzz.walletX.dtos.request.UserFilterRequest;
 import dev.gustavvocruzz.walletX.dtos.request.UserUpdateRequest;
 import dev.gustavvocruzz.walletX.entity.User;
 import dev.gustavvocruzz.walletX.entity.UserStatus;
 import dev.gustavvocruzz.walletX.exceptions.UserNotFoundException;
 import dev.gustavvocruzz.walletX.mapper.UserMapper;
 import dev.gustavvocruzz.walletX.repositories.UserRepository;
+import dev.gustavvocruzz.walletX.specification.UserSpecification;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -61,8 +63,8 @@ public class UserService {
         }
     }
 
-    public Page<User> getAllUsers(Pageable pageable){
-        return repository.findAll(pageable);
+    public Page<User> getAllUsers(UserFilterRequest filter, Pageable pageable){
+        return repository.findAll(UserSpecification.withFilters(filter), pageable);
     }
 
     public User getUserById(UUID id){

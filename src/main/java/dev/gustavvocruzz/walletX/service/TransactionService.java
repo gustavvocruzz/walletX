@@ -1,5 +1,6 @@
 package dev.gustavvocruzz.walletX.service;
 
+import dev.gustavvocruzz.walletX.dtos.request.TransactionFilterRequest;
 import dev.gustavvocruzz.walletX.dtos.request.TransactionRequest;
 import dev.gustavvocruzz.walletX.entity.Transaction;
 import dev.gustavvocruzz.walletX.entity.TransactionStatus;
@@ -9,6 +10,7 @@ import dev.gustavvocruzz.walletX.exceptions.*;
 import dev.gustavvocruzz.walletX.mapper.TransactionMapper;
 import dev.gustavvocruzz.walletX.repositories.TransactionRepository;
 import dev.gustavvocruzz.walletX.repositories.WalletRepository;
+import dev.gustavvocruzz.walletX.specification.TransactionSpecification;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -81,8 +83,15 @@ public class TransactionService {
     }
 
     //Get
-    public Page<Transaction> getAllTransactions(Pageable pageable){
-        return repository.findAll(pageable);
+    public Page<Transaction> getAllTransactions(TransactionFilterRequest filter, Pageable pageable){
+        if (filter.from() != null && filter.to() != null && filter.from().isAfter(filter.to())) {
+            throw new IllegalArgumentException("'from' date cannot be after 'to' date.");
+        }
+        if (filter.minAmount() != null && filter.maxAmount() != null
+                && filter.minAmount().compareTo(filter.maxAmount()) > 0) {
+            throw new IllegalArgumentException("'minAmount' cannot be greater than 'maxAmount'.");
+        }
+        return repository.findAll(TransactionSpecification.withFilters(filter), pageable);
     }
 
     public Transaction getTransactionById(UUID uuid){
