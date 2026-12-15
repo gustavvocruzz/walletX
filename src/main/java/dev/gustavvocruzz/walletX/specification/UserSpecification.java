@@ -6,6 +6,8 @@ import org.springframework.data.jpa.domain.Specification;
 
 public class UserSpecification {
 
+    private UserSpecification() {}
+
     public static Specification<User> withFilters(UserFilterRequest filter) {
         return Specification
                 .where(firstNameHas(filter.firstName()))
@@ -64,4 +66,3 @@ public class UserSpecification {
 
 
 }
-
