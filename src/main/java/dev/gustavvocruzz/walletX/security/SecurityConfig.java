@@ -1,4 +1,4 @@
-package dev.gustavvocruzz.walletX.config;
+package dev.gustavvocruzz.walletX.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -51,6 +51,10 @@ public class User {
     @OneToOne(mappedBy = "user")
     private Wallet wallet;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private Role role = Role.USER;
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
