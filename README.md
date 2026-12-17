@@ -3,7 +3,7 @@
 <div align="center">
 
 ![Java](https://img.shields.io/badge/Java-21-orange?style=flat-square&logo=java)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-green?style=flat-square&logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-green?style=flat-square&logo=springboot)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-12%2B-blue?style=flat-square&logo=postgresql)
 ![API Documentation](https://img.shields.io/badge/API%20Docs-Swagger%2FOpenAPI-yellowgreen?style=flat-square)
 ![License](https://img.shields.io/badge/License-Apache%202.0-red?style=flat-square)
